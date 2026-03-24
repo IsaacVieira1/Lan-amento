@@ -43,7 +43,7 @@ function App() {
       <ScrollToTop />
 
       <Routes>
-        {/* públicas */}
+        {/* publicas */}
         <Route path="/members" element={<MembersArea />} />
         <Route path="/entregaveis" element={<Entregaveis />} />
         <Route path="/comunidade" element={<CommunityPage />} />
