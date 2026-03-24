@@ -1,94 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
 .comments-section {
-  background-color: #0b0b0b;
-  color: white;
-  padding: 80px 40px;
-  font-family: "Inter", sans-serif;
+  background: linear-gradient(180deg, #0b0b0d, #0f0f12);
+  color: #f5f5f7;
+  padding: 90px 40px;
   text-align: center;
-  border-top: 1px solid #222;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-family: "Inter", sans-serif;
 }
+
+/* Texto gigante estilo macOS/Apple TV 
+.comments-section::before {
+  content: "COMMENTS";
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 6.5rem;
+  font-weight: 700;
+  letter-spacing: -2px;
+  color: rgba(255, 255, 255, 0.015);
+  pointer-events: none;
+  user-select: none;
+}
+*/
 
 .comments-title {
   font-size: 2.8rem;
-  font-weight: 800;
-  color: #e50914;
+  font-weight: 700;
+  color: #f5f5f7;
   margin-bottom: 50px;
+  letter-spacing: -1px;
 }
 
+/* FORM */
 .comment-form {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 40px;
+  gap: 16px;
+  margin-bottom: 50px;
 }
 
+/* Inputs glass escuro estilo macOS */
 .comment-form input,
 .comment-form textarea {
   width: 100%;
-  max-width: 600px;
+  max-width: 650px;
   padding: 14px;
-  background: #1a1a1a;
-  color: white;
-  border: 1px solid #333;
-  border-radius: 6px;
-  font-family: inherit;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  color: #f5f5f7;
+  font-size: 1rem;
+  transition: all 0.25s ease;
 }
 
+.comment-form input::placeholder,
+.comment-form textarea::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.comment-form input:focus,
+.comment-form textarea:focus {
+  border: 1px solid #0a84ff;
+  box-shadow: 0 0 0 4px rgba(10,132,255,0.18);
+}
+
+/* Botão Apple Style Dark */
 .comment-form button {
-  background: #e50914;
+  background: linear-gradient(180deg, #0a84ff, #0060df);
   border: none;
   color: white;
   font-weight: 600;
-  padding: 12px 40px;
-  border-radius: 6px;
+  padding: 12px 42px;
+  border-radius: 10px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: 0.25s ease;
+  font-size: 1.05rem;
+  box-shadow: 0 6px 20px rgba(10, 132, 255, 0.25);
 }
 
 .comment-form button:hover {
-  background: #ff1c25;
-  transform: scale(1.03);
+  transform: scale(1.04);
+  background: linear-gradient(180deg, #2994ff, #0a84ff);
 }
 
+/* LISTA */
 .comments-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
 }
 
+/* Cartão estilo card macOS dark / glassmorphism */
 .comment {
-  background: #141414;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   width: 100%;
-  max-width: 600px;
-  padding: 18px;
-  border-radius: 8px;
-  text-align: left;
+  max-width: 650px;
+  padding: 22px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+  transition: all 0.25s ease;
   position: relative;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.comment:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.4);
 }
 
 .comment h4 {
   margin-bottom: 6px;
-  color: #ff4d4d;
+  color: #0a84ff;
+  font-weight: 600;
 }
 
+/* Botão de deletar */
 .comment button {
   position: absolute;
   top: 10px;
-  right: 10px;
+  right: 12px;
   background: transparent;
-  color: #ff4d4d;
+  color: #ff453a;
   border: none;
-  font-size: 1rem;
+  font-size: 1.25rem;
   cursor: pointer;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s;
+  opacity: 0.8;
 }
 
 .comment button:hover {
-  transform: scale(1.2);
+  transform: scale(1.25);
+  opacity: 1;
 }
 
 .no-comments {
-  color: #888;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.95rem;
+  margin-top: 10px;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+  .comments-section::before {
+    font-size: 3.5rem;
+    top: 22%;
+  }
+  
+  .comments-title {
+    font-size: 2.2rem;
+  }
 }

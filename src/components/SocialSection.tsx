@@ -8,7 +8,7 @@ export function SocialSection() {
 
       <div className="social-icons">
         <a
-          href="https://instagram.com"
+          href="https://www.instagram.com/rafacarmonaorg/"
           target="_blank"
           rel="noopener noreferrer"
           className="social-icon instagram"
@@ -17,7 +17,7 @@ export function SocialSection() {
         </a>
 
         <a
-          href="https://wa.me/5599999999999"
+          href="https://wa.me/+5551994078255"
           target="_blank"
           rel="noopener noreferrer"
           className="social-icon whatsapp"
@@ -26,7 +26,7 @@ export function SocialSection() {
         </a>
 
         <a
-          href="https://youtube.com"
+          href="https://www.youtube.com/@rafacarmonadigital4932"
           target="_blank"
           rel="noopener noreferrer"
           className="social-icon youtube"
@@ -36,7 +36,7 @@ export function SocialSection() {
       </div>
 
       <p className="footer-text">
-        Todos os direitos reservados @OiDigitalmedia
+        Todos os direitos reservados <strong className="PBold">@OiDigitalmedia</strong>
       </p>
     </section>
   );

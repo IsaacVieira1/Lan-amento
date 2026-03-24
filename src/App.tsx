@@ -1,9 +1,13 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { useState, useEffect } from "react";
+
 import MembersArea from "./components/MembersArea";
 import { ScrollToTop } from "./components/ScrollToTop";
-
+import Entregaveis from "./components/Entregaveis";
+import { CommunityPage } from "./components/CommunityPage";
 import VipSignup from "./components/VipSignup";
+import VipSignin from "./components/VipSignin";
+import VIP from "./components/VIP";
 
 interface User {
   displayName: string;
@@ -17,13 +21,18 @@ function App() {
 
   useEffect(() => {
     const savedUser = localStorage.getItem("user");
+
     if (savedUser) {
       setUser(JSON.parse(savedUser));
     } else {
-      const guestUser: User = { displayName: "Visitante", email: "visitante@example.com" };
+      const guestUser: User = {
+        displayName: "Visitante",
+        email: "visitante@example.com",
+      };
       localStorage.setItem("user", JSON.stringify(guestUser));
       setUser(guestUser);
     }
+
     setLoadingUser(false);
   }, []);
 
@@ -32,25 +41,21 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
-      <Routes>
-         <Route path="/members" element={<MembersArea />} /> 
-        {/* <Route path="/entregaveis" element={<Entregaveis />} /> */}
-        {/* <Route path="/comunidade" element={<CommunityPage />} /> */}
-        {/* <Route path="/aulasextras" element={<AulasExtras />} /> */}
-         <Route path="/VipSignup" element={<VipSignup />} /> 
-        {/*<Route
-          path="/vip"
-          element={
-            <VIPArea
-            //user={{
-            //name: user?.displayName || "Visitante",
-            //email: user?.email || "visitante@example.com",
-            // whatsapp: user?.whatsapp || "",
-            //}}
-            />
-          }
-        />*/}
 
+      <Routes>
+        {/* públicas */}
+        <Route path="/members" element={<MembersArea />} />
+        <Route path="/entregaveis" element={<Entregaveis />} />
+        <Route path="/comunidade" element={<CommunityPage />} />
+
+        {/* auth */}
+        <Route path="/vip-signup" element={<VipSignup />} />
+        <Route path="/signin" element={<VipSignin />} />
+
+        {/* área protegida */}
+        <Route path="/vip" element={<VIP />} />
+
+        {/* fallback */}
         <Route path="*" element={<Navigate to="/members" />} />
       </Routes>
     </Router>

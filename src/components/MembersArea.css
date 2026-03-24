@@ -1,106 +1,108 @@
-/* CONTAINER GERAL */
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 10px;              /* Largura da barra */
+  height: 10px;             /* Barra horizontal, se houver */
+}
+
+::-webkit-scrollbar-track {
+  background: #1c1c1c;      /* Fundo da barra */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888888;      /* Cor do “polegar” da barra */
+  border-radius: 10px;
+  border: 2px solid #1c1c1c; /* Para dar espaçamento */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #aaaaaa;      /* Cor quando passar o mouse */
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;       /* Barra fina */
+  scrollbar-color: #888888 #1c1c1c; /* polegar / fundo */
+}
+
+
+
+/* BASE */
 .impactflix-container {
-  background-color: #0b0b0b;
-  color: white;
-  font-family: "Poppins", sans-serif;
-  min-height: 100vh;
+  background: #0d0d0d;
+  color: #f5f5f7;
+  font-family: "Inter", sans-serif;
 }
 
 /* HEADER */
 .impactflix-header {
+  width: 100%;
+  padding: 20px 40px;
+  background: #0d0d0d;
+  border-bottom: 1px solid #1c1c1e;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #0b0b0b;
-  padding: 16px 40px;
-  font-family: "Inter", sans-serif;
 }
 
-/* Logo */
 .impactflix-logo {
-  height: 45px;
-  object-fit: contain;
+  width: 150px;
 }
 
-/* Lado direito */
+.logo {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+
 .header-right {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 20px;
 }
 
 .user-name {
-  color: #ccc;
   font-size: 1rem;
-  font-weight: 400;
+  color: #a1a1a6;
 }
 
-/* Botão contornado */
 .vip-outline-button {
+  padding: 8px 18px;
+  border: 1px solid #3a3a3c;
   background: transparent;
-  border: 1px solid #ff0000;
-  color: #ff0000;
-  font-family: "Inter", sans-serif;
-  font-weight: 500;
-  padding: 6px 14px;
-  border-radius: 4px;
+  color: #f5f5f7;
+  border-radius: 8px;
+  gap: 6px;
+  display: flex;
+  align-items: center;
+  font-size: 0.95rem;
+  transition: 0.25s ease;
   cursor: pointer;
-  transition: all 0.3s ease;
 }
 
 .vip-outline-button:hover {
-  background-color: #ff0000;
-  color: #fff;
+  border-color: #f5f5f7;
 }
-
 
 .user-avatar {
-  width: 27px;
-  height: 27px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  object-fit: cover; 
 }
-
-
 
 /* BANNER */
 .impactflix-banner {
-  background-image: url("/images/banner.png");
+  height: 100vh;
   background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  width: 100%;
-  height: 120vh; 
-  position: relative;
+  background-position: center;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-}
+  padding: 40px;
+  transition: opacity 0.5s ease-in-out; 
+  opacity: 1; 
+  z-index: -1;
 
-.banner-overlay {
-  background: linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.2));
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  padding-left: 60px;
-}
-
-.banner-title {
-  font-family: "Josefin Sans", sans-serif;
-  font-size: 4.5rem;
-  font-weight: 900;
-  line-height: 1.1;
-  color: white;
-  max-width: 650px;
-  margin-top: -400px;
-  text-transform: uppercase;
-}
-
-/* Transição suave no banner */
-.impactflix-banner {
-  transition: background-image 1s ease-in-out, opacity 1s ease-in-out;
-  opacity: 1;
 }
 
 .fade-in {
@@ -108,577 +110,299 @@
 }
 
 .fade-out {
-  opacity: 0.7;
+  opacity: 0;
 }
 
+
+.bf-container {
+  max-width: 600px;
+  margin-bottom: 8%;
+}
+
+.bf-title {
+  font-size: 5.5rem;
+  font-weight: 700;
+  line-height: 1.05; 
+  letter-spacing: -2px;
+
+  color: #ffffff;
+}
+
+
+.bf-subtitle {
+  margin-top: 8%;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #a1a1a6;
+}
+
+.bf-description {
+  margin-top: 25px;
+  font-size: 1rem;
+  color: #d2d2d7;
+  line-height: 1.5;
+}
+
+.cta-btn {
+  margin-top: 35px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  color: #000;
+  padding: 12px 58px;
+  font-weight: 600;
+  border-radius: 12px;
+  border: none;
+  transition: 0.25s ease;
+  cursor: pointer;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+}
+
+.arrow-img {
+  width: 22px;
+}
 
 /* AULAS */
 .impactflix-classes {
-  display: flex;
-  justify-content: center;
-  gap: 100px;
-  padding: 60px 40px;
-  flex-wrap: wrap;
-  background-color: #0f0f0f;
+  padding: 80px 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
 }
 
 .class-card {
-  background-color: #1a1a1a;
-  border-radius: 6px;
+  background: #1c1c1e;
+  border: 1px solid #2c2c2e;
+  border-radius: 14px;
   overflow: hidden;
-  width: 480px;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
-  transition: transform 0.3s ease;
+  transition: 0.25s ease;
 }
 
 .class-card:hover {
-  transform: scale(1.03);
+  transform: translateY(-3px);
 }
 
 .class-image {
   width: 100%;
-  height: 240px;
+  height: 220px;
   object-fit: cover;
 }
 
 .class-info {
-  padding: 20px;
+  padding: 22px;
 }
 
 .class-info h3 {
-  font-family: "Inter", sans-serif;
-  font-size: 1.8rem;
-  font-weight: 800;
-  color: white;
+  font-size: 1.1rem;
+  color: #a1a1a6;
 }
 
 .class-info h4 {
-  font-family: "Inter", sans-serif;
-  font-size: 1.1rem;
-  font-weight: 500;
-  color: #ebebeb;
-  margin-top: -2px;
-  margin-bottom: 10px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-top: 6px;
 }
 
 .class-info p {
-  font-family: "Inter", sans-serif;
-  font-size: 1.0rem;
-   font-weight: 200;
-  color: #bbb;
-  margin-bottom: 20px;
+  margin-top: 14px;
+  color: #d2d2d7;
+  font-size: 0.95rem;
 }
 
 .watch-button {
-  font-family: "Inter", sans-serif;
-  background-color: #e50914;
-  padding: 10px 80px;
-  border-radius: 4px;
-  display: flex;
+  margin-top: 18px;
+  padding: 10px 32px;
+  background: #ffffff;
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  margin-top: 10px;
+  transition: 0.25s ease;
+  cursor: pointer;
 }
 
 .watch-button:hover {
-  background-color: #f40612;
+  transform: translateY(-2px);
 }
 
-
-.extra-class-section {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 30px;
-  background: linear-gradient(90deg, #1a0000 0%, #0b0b0b 50%, #0f0f0f 100%);
-  padding: 120px 60px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
+/* FAQ */
+.faq-section {
+  padding: 80px 40px;
+  border-top: 1px solid #1c1c1e;
 }
 
-.extra-class-section::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 70%;
-  height: 100%;
-  background: radial-gradient(
-    circle at left center,
-    rgba(229, 9, 20, 0.35) 0%,
-    transparent 70%
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* TEXTO GIGANTE REPETIDO "AULA EXTRA" */
-.extra-background-text {
-  position: absolute;
-  top: 47%;
-  left: 1%;
-  width: 100%;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  font-size: 6rem;
+.faq-title {
+  font-size: 2.5rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.1);
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  font-family: "Poppins", sans-serif;
-  user-select: none;
-  z-index: 0;
-  pointer-events: none;
+  letter-spacing: -0.5px;
+  margin-bottom: 40px;
 }
 
-.extra-background-text span {
-  display: block;
-  margin-bottom: -40px;
-  text-shadow: 0 0 35px rgba(229, 9, 20, 0.25);
-
-  /* fade da direita para a esquerda */
-  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-size: 100% 100%;
-  mask-image: linear-gradient(to right, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
-  mask-repeat: no-repeat;
-  mask-size: 100% 100%;
+.faq-container {
+  max-width: 800px;
+  margin: auto;
 }
 
-
-
-.extra-background-text span:nth-child(odd) {
-  animation: pulse 6s infinite alternate;
+.faq-item {
+  border-bottom: 1px solid #2c2c2e;
+  padding: 20px 0;
 }
 
-@keyframes pulse {
-  from {
-    opacity: 0.04;
-  }
-  to {
-    opacity: 0.08;
-  }
-}
-
-/* CONTEÚDO PRINCIPAL */
-.extra-content {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 60px;
-  flex-wrap: wrap;
-}
-
-/* CARD À ESQUERDA */
-.extra-left {
- 
-  box-shadow: 0 0 25px rgba(229, 9, 20, 0.25);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.extra-left:hover {
-  transform: scale(1.03);
-  box-shadow: 0 0 35px rgba(229, 9, 20, 0.5);
-}
-
-.extra-image {
-  width: 420px;
-  height: 240px;
-  display: block;
-}
-
-/* LADO DIREITO */
-.extra-right {
-  color: white;
-  max-width: 480px;
-}
-
-.extra-title {
-  font-family: "Inter", sans-serif;
-  font-size: 2.8rem;
-  font-weight: 800;
-  margin-bottom: 16px;
-}
-
-.extra-description {
-  font-family: "Inter", sans-serif;
-  font-size: 1.0rem;
-  font-weight: 200;
-  color: #ccc;
-  line-height: 1.6;
-  margin-bottom: 30px;
-}
-
-/* BOTÃO ASSISTIR */
-.extra-button {
-  font-family: "Inter", sans-serif;
-  background-color: #e50914;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center; 
-  text-align: center;
-  gap: 10px;
-  cursor: pointer;
-  
-  transition: background-color 0.3s ease, transform 0.3s ease;
-
+.faq-question {
   width: 100%;
-  max-width: 320px;
-  padding: 14px 0;
-  font-size: 1rem;
-    margin: 10px 0 0 0;
-}
-
-.extra-button:hover {
-  background-color: #f40612;
-  transform: scale(1.03);
-}
-.gate-popup-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.75);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 2000;
-}
-
-.gate-popup {
-  background: #0c0c0c;
-  border: 1px solid #e50914;
-  padding: 36px 32px;
-  border-radius: 10px;
-  width: 92%;
-  max-width: 420px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-family: "Inter", sans-serif; 
-
-  display: flex;              
-  flex-direction: column;     
-  align-items: center;        
-}
-
-.gate-popup-image {
-  width: 340px;
-  height: 340px;
-  object-fit: contain;
-  margin-bottom: 24px;
-}
-
-.gate-popup-title {
-  color: #ffffff;
-  font-size: 1.3rem;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  margin-bottom: 10px;
-  font-family: "Poppins", sans-serif; /* Fonte secundária para títulos */
-}
-
-.gate-popup-sub {
-  color: #b5b5b5;
-  font-size: 0.95rem;
-  line-height: 1.45;
-  margin-bottom: 28px;
-  font-family: "Inter", sans-serif;
-}
-
-/* Botão principal */
-.gate-popup-learn-more {
-  width: 100%;
-  background: #e50914;
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 600;
-  border: none;
-  padding: 14px 0;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background 0.2s ease;
-  font-family: "Inter", sans-serif;
-}
-
-.gate-popup-learn-more:hover {
-  background: #f6121d;
-}
-
-/* Botão fechar discreto */
-.gate-popup-close {
-  border: none;
   background: none;
-  color: #8c8c8c;
-  margin-top: 18px;
-  font-size: 0.87rem;
-  cursor: pointer;
-  transition: color 0.2s;
-  font-family: "Inter", sans-serif;
-}
-
-.gate-popup-close:hover {
+  border: none;
+  text-align: left;
   color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
 }
 
+.faq-icon {
+  font-size: 1.4rem;
+  color: #a1a1a6;
+}
 
-/* SEÇÃO REDES SOCIAIS - ESTILO MAIS SUTIL */
+.faq-answer {
+  margin-top: 12px;
+  color: #d2d2d7;
+  line-height: 1.5;
+  max-height: 0; 
+  overflow: hidden;
+  transition: max-height 0.3s ease-out, padding 0.3s ease-out; 
+  padding: 0 20px; 
+}
+
+.faq-item.active .faq-answer {
+  max-height: 200px; 
+  padding: 12px 20px; 
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(45deg); 
+  transition: transform 0.3s ease-out;
+}
 
 
 @media (max-width: 900px) {
-  .extra-button {
-    width: 80%;
-    max-width: 280px;
-    padding: 12px 0;
-    font-size: 0.95rem;
+  .impactflix-classes {
+    grid-template-columns: 1fr;
   }
+
+  .bf-title { font-size: 3rem; }
 }
 
-/* Telas até 600px */
 @media (max-width: 600px) {
-  .extra-button {
-    width: 90%;
-    max-width: 260px;
-    padding: 12px 0;
-    font-size: 0.9rem;
-  }
+  .impactflix-banner { height: 60vh; }
+  .bf-title { font-size: 2.3rem; }
 }
 
-/* Telas muito pequenas (<400px) */
-@media (max-width: 400px) {
-  .extra-button {
-    width: 100%;
-    max-width: 240px;
-    padding: 10px 0;
-    font-size: 0.85rem;
-  }
-}
-
-/* ============================= */
-/* RESPONSIVIDADE OTIMIZADA */
-/* ============================= */
-
-/* Telas médias: 900px – 601px */
-@media (max-width: 900px) {
-  /* HEADER */
+/* Tablets */
+@media (max-width: 1024px) {
   .impactflix-header {
-    flex-direction: column;
-    align-items: center;
-    padding: 12px 20px;
-    gap: 10px;
+    padding: 18px 25px;
   }
+
+  .impactflix-banner {
+    height: 80vh;
+    padding: 30px;
+  }
+
+  .bf-title { font-size: 4rem; }
+
+  .impactflix-classes {
+    grid-template-columns: 1fr;
+    padding: 60px 25px;
+    gap: 25px;
+  }
+
+  .faq-section {
+    padding: 60px 25px;
+  }
+}
+
+/* Smartphones grandes */
+@media (max-width: 768px) {
 
   .header-right {
     gap: 10px;
-    width: 100%;
-    justify-content: center;
   }
 
   .user-name {
-    font-size: 0.9rem;
+    font-size: .9rem;
+    display: none; /* estilo Apple: simplifica o header mobile */
   }
 
-  .vip-outline-button {
-    padding: 5px 12px;
-    font-size: 0.9rem;
-  }
-
-  .user-avatar {
-    width: 35px;
-    height: 35px;
-  }
-
-  /* BANNER */
   .impactflix-banner {
     height: 70vh;
+    padding: 25px;
   }
 
-  .banner-overlay {
-    padding-left: 20px;
-  }
+  .bf-title { font-size: 3rem; }
+  .bf-subtitle { font-size: 1.1rem; }
 
-  .banner-title {
-    font-size: 3rem;
-    margin-top: -200px;
-    max-width: 90%;
-  }
-
-  /* AULAS */
-  .impactflix-classes {
-    gap: 30px;
-    padding: 40px 20px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .class-card {
-    width: 100%;
-  }
-
-  .watch-button {
+  .cta-btn {
     padding: 12px 40px;
-    font-size: 0.95rem;
   }
 
-  /* EXTRA CLASS SECTION */
-  .extra-content {
-    flex-direction: column;
-    text-align: center;
+  .impactflix-classes {
+    padding: 50px 20px;
   }
 
-  .extra-background-text {
-   display: none;
-  }
+  .class-image { height: 200px; }
 
-  .extra-left,
-  .extra-right {
-    max-width: 90%;
-  }
-
-  .extra-image {
-    width: 100%;
-    height: auto;
-  }
-
-  .extra-title {
-    font-size: 2.4rem;
-  }
-
-  .extra-description {
-    font-size: 1rem;
-  }
+  .faq-title { font-size: 2rem; }
 }
 
-/* Telas pequenas: 600px – 400px */
-@media (max-width: 600px) {
-  /* HEADER */
+/* Smartphones pequenos */
+@media (max-width: 520px) {
   .impactflix-header {
-    padding: 10px 15px;
+    padding: 16px 18px;
   }
 
-  .vip-outline-button {
-    padding: 4px 10px;
-    font-size: 0.85rem;
-  }
-
-  .user-avatar {
-    width: 30px;
-    height: 30px;
-  }
-
-  .user-name {
-    font-size: 0.85rem;
-  }
-
-  /* BANNER */
-  .impactflix-banner {
-    height: 60vh;
-  }
-
-  .banner-title {
-    font-size: 2.2rem;
-    margin-top: -120px;
-  }
-
-  /* AULAS */
-  .class-info h3 {
-    font-size: 1.4rem;
-  }
-
-  .class-info h4 {
-    font-size: 1rem;
-  }
-
-  .class-info p {
-    font-size: 0.9rem;
-  }
-
-  .watch-button {
-    padding: 10px 35px;
-    font-size: 0.9rem;
-  }
-
-  /* EXTRA CLASS SECTION */
-  .extra-title {
-    font-size: 2rem;
-  }
-
-  .extra-description {
-    font-size: 0.9rem;
-  }
-}
-
-/* Telas muito pequenas: <400px */
-@media (max-width: 400px) {
-  /* HEADER */
-  .impactflix-header {
-    padding: 8px 10px;
-  }
-
-  .vip-outline-button {
-    padding: 3px 8px;
-    font-size: 0.8rem;
-  }
-
-  .user-avatar {
-    width: 28px;
-    height: 28px;
-  }
-
-  .user-name {
-    font-size: 0.8rem;
-  }
-
-  /* BANNER */
-  .impactflix-banner {
-    height: 50vh;
-  }
-
-  .banner-title {
-    font-size: 1.8rem;
-    margin-top: -80px;
-  }
-
-  /* AULAS */
-  .class-info h3 {
+  .logo {
     font-size: 1.2rem;
   }
 
-  .class-info h4 {
+  .impactflix-banner {
+    height: 55vh;
+    padding: 18px;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .bf-title { font-size: 2.2rem; }
+  .bf-subtitle { font-size: 1rem; }
+  .bf-description { font-size: .9rem; }
+
+  .cta-btn {
+    padding: 10px 32px;
     font-size: 0.9rem;
   }
 
-  .class-info p {
-    font-size: 0.8rem;
+  .impactflix-classes {
+    padding: 40px 16px;
   }
 
-  .watch-button {
-    padding: 8px 25px;
-    font-size: 0.8rem;
+  .class-info h4 { font-size: 1.15rem; }
+  .class-info p { font-size: .9rem; }
+
+  .faq-section {
+    padding: 50px 16px;
   }
 
-  /* EXTRA CLASS SECTION */
-  .extra-title {
-    font-size: 1.6rem;
-  }
-
-  .extra-description {
-    font-size: 0.8rem;
-  }
-
-  .extra-background-text {
-    font-size: 4rem;
+  .faq-question {
+    font-size: 1rem;
   }
 }

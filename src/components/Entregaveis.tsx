@@ -1,8 +1,10 @@
-import "./Entregaveis.css";
-import { FaArrowLeft, FaDownload, FaFileAlt, } from "react-icons/fa";
+import React from "react";
+import { FaDownload, FaArrowLeft } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-import SocialSection from "./SocialSection";
+import "./Entregaveis.css";
 
+import { FaInstagram, FaWhatsapp, FaYoutube } from "react-icons/fa"
+import { ScrollToTop } from "./ScrollToTop";
 
 interface Livro {
   id: number;
@@ -13,89 +15,77 @@ interface Livro {
 }
 
 const livros: Livro[] = [
-  {
-    id: 1,
-    titulo: "Guia de Inteligência Artificial",
-    resumo: "Aprenda os fundamentos e aplicações práticas da IA moderna.",
-    capa: "/images/c695d1b813567a20d37a55da3bebb4445a2be9ad.png",
-    pdf: "/pdfs/guia-ia.pdf",
-  },
-  {
-    id: 2,
-    titulo: "Automação com ChatGPT",
-    resumo: "Descubra como usar IA para automatizar tarefas e negócios.",
-    capa: "/images/50697e4ec2347b0d1959123d77a1a0cec9532505.png",
-    pdf: "/pdfs/automacao-chatgpt.pdf",
-  },
-  {
-    id: 3,
-    titulo: "Marketing Digital Avançado",
-    resumo: "Guia prático para estratégias de marketing digital em 2025.",
-    capa: "/images/c695d1b813567a20d37a55da3bebb4445a2be9ad.png",
-    pdf: "/pdfs/marketing.pdf",
-  },
-  {
-    id: 4,
-    titulo: "IA para Empreendedores",
-    resumo: "Como usar inteligência artificial para escalar seu negócio.",
-    capa: "/images/50697e4ec2347b0d1959123d77a1a0cec9532505.png",
-    pdf: "/pdfs/empreendedores.pdf",
-  },
-  {
-    id: 5,
-    titulo: "Prompt Engineering",
-    resumo: "Domine a arte de criar prompts poderosos para IA.",
-    capa: "/images/c695d1b813567a20d37a55da3bebb4445a2be9ad.png",
-    pdf: "/pdfs/prompt.pdf",
-  },
-  {
-    id: 6,
-    titulo: "Tendências do Futuro",
-    resumo: "As principais tecnologias que moldarão os próximos anos.",
-    capa: "/images/50697e4ec2347b0d1959123d77a1a0cec9532505.png",
-    pdf: "/pdfs/futuro.pdf",
-  },
+  { id: 1, titulo: "Guia de IA", resumo: "Aprenda sobre inteligência artificial passo a passo.", capa: "/capas/ia.jpg", pdf: "/pdfs/ia.pdf" },
+  { id: 2, titulo: "Design Apple Style", resumo: "Dicas e técnicas para criar interfaces minimalistas.", capa: "/capas/design.jpg", pdf: "/pdfs/design.pdf" },
+  { id: 3, titulo: "React Avançado", resumo: "Componentes, Hooks e State Management.", capa: "/capas/react.jpg", pdf: "/pdfs/react.pdf" },
+  { id: 4, titulo: "Node.js Backend", resumo: "Criando APIs escaláveis e seguras.", capa: "/capas/node.jpg", pdf: "/pdfs/node.pdf" },
+  { id: 5, titulo: "UI/UX Moderno", resumo: "Design centrado no usuário com Figma e prototipagem.", capa: "/capas/uiux.jpg", pdf: "/pdfs/uiux.pdf" },
+  { id: 6, titulo: "Python para Data Science", resumo: "Análise de dados, pandas e visualização.", capa: "/capas/python.jpg", pdf: "/pdfs/python.pdf" },
+  { id: 7, titulo: "Guia de IA", resumo: "Aprenda sobre inteligência artificial passo a passo.", capa: "/capas/ia.jpg", pdf: "/pdfs/ia.pdf" },
+  { id: 8, titulo: "Design Apple Style", resumo: "Dicas e técnicas para criar interfaces minimalistas.", capa: "/capas/design.jpg", pdf: "/pdfs/design.pdf" },
+  { id: 9, titulo: "React Avançado", resumo: "Componentes, Hooks e State Management.", capa: "/capas/react.jpg", pdf: "/pdfs/react.pdf" },
 ];
 
-export function Entregaveis() {
+const Entregaveis: React.FC = () => {
   const navigate = useNavigate();
 
-  const goBack = () => {
-    navigate("/vip");
-  };
-
   return (
-    <div className="entregaveis-area">
-      {/* Header */}
+
+    <div className="entregaveis-container">
+      <ScrollToTop />
       <header className="entregaveis-header">
-        <button onClick={goBack} className="voltar-btn">
+        <div className="blobs">
+          <div className="blob blob1"></div>
+          <div className="blob blob2"></div>
+        </div>
+        <button className="back2-button" onClick={() => navigate(-1)}>
           <FaArrowLeft /> Voltar
         </button>
-        <div className="titulo-container">
-          <FaFileAlt className="titulo-icon" />
-          <h1>PDFs</h1>
+        <div className="header-text">
+          <h1>Entregáveis</h1>
+          <p>Baixe os PDFs das nossas aulas e materiais exclusivos.</p>
         </div>
-        <p>Baixe seus mini-books e materiais exclusivos</p>
       </header>
 
-      {/* Grid de livros */}
-      <div className="livros-grid">
+      <hr className="divider" />
+
+      <main className="entregaveis-main">
         {livros.map((livro) => (
           <div key={livro.id} className="livro-card">
             <img src={livro.capa} alt={livro.titulo} className="livro-capa" />
             <div className="livro-info">
-              <h2>{livro.titulo}</h2>
-              <p>{livro.resumo}</p>
-              <a href={livro.pdf} download className="btn-baixar">
+              <hr className="divider" />
+              <h2 className="livro-titulo">{livro.titulo}</h2>
+              <p className="livro-resumo">{livro.resumo}</p>
+              <a href={livro.pdf} download className="download-button">
                 <FaDownload /> Baixar PDF
               </a>
             </div>
-            
+
           </div>
+
         ))}
-      </div>
-      
-      <SocialSection />
+
+      </main>
+      <footer className="entregaveis-footer">
+        <p>© 2025 OI Digital Media. Todos os direitos reservados.</p>
+        <p className="footer-social">Siga-nos nas redes sociais</p>
+        <div className="footer-icons">
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
+            <FaInstagram />
+          </a>
+          <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer">
+            <FaWhatsapp />
+          </a>
+          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">
+            <FaYoutube />
+          </a>
+        </div>
+      </footer>
+
     </div>
+
   );
-}
+};
+
+export default Entregaveis;

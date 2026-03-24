@@ -13,7 +13,7 @@ export function CommentsSection() {
   const [name, setName] = useState("");
   const [text, setText] = useState("");
 
-  const API_URL = "http://localhost:3333/comments";
+  const API_URL = `${import.meta.env.VITE_API_URL}/comment`;
 
   const loadComments = async () => {
     try {

@@ -1,14 +1,17 @@
 import React, { useState } from "react";
 import "./VipSignup.css";
 import { useNavigate } from "react-router-dom";
-import SocialSection from "./SocialSection";
 import { FaArrowLeft } from "react-icons/fa";
-
 
 export default function VipSignup() {
   const navigate = useNavigate();
 
-  const [form, setForm] = useState({ name: "", email: "", phone: "" });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    password: "",
+  });
 
   const [status, setStatus] = useState<{
     type: "success" | "error" | "loading" | "";
@@ -24,53 +27,55 @@ export default function VipSignup() {
     setStatus({ type: "loading", message: "Enviando..." });
 
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL}/vip-signup`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
+      const res = await fetch(
+        `${import.meta.env.VITE_API_URL}/auth/signup`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(form),
+        }
+      );
 
-      if (res.ok) {
-        setStatus({
-          type: "success",
-          message: "Cadastro enviado com sucesso! Fique atento às próximas atualizações.",
-        });
-        setForm({ name: "", email: "", phone: "" });
-      } else {
-        setStatus({ type: "error", message: "Erro ao enviar. Tente novamente." });
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Erro ao cadastrar");
       }
-    } catch {
+
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("userName", data.user.name);
+      localStorage.setItem("userId", data.user.id || data.user._id);
+
+      navigate("/vip");
+    } catch (err) {
       setStatus({
         type: "error",
-        message: "Erro de conexão. Tente novamente mais tarde.",
+        message: "Erro ao cadastrar. Verifique os dados.",
       });
     }
   };
 
   return (
     <div className="vip-background">
-
-      <video className="vip-video" autoPlay muted loop playsInline>
-        <source src="/images/Meu Vídeo3.mp4" type="video/mp4" />
-      </video>
+      <div className="blob"></div>
+      <div className="blob"></div>
+      <div className="blob"></div>
 
       <div className="vip-overlay"></div>
 
       <header className="vip-logo">
-        <img src="images/impactflix.png" alt="Impactflix" />
+        <span className="logo">ImpactFlix+</span>
       </header>
 
       <button className="vip-back-button" onClick={() => navigate(-1)}>
-        <FaArrowLeft size={18} />
-        Voltar
+        <FaArrowLeft size={18} /> Voltar
       </button>
 
       <main className="vip-form-container">
         <h1>Cadastro Área VIP</h1>
 
         <p className="vip-subtext">
-          Você está na página de cadastro da <strong>Área VIP</strong>.<br />
-          Fique atento às próximas atualizações!
+          Você está se cadastrando na <strong>Área VIP</strong>.
         </p>
 
         <form onSubmit={handleSubmit}>
@@ -82,6 +87,7 @@ export default function VipSignup() {
             onChange={handleChange}
             required
           />
+
           <input
             type="email"
             name="email"
@@ -90,6 +96,7 @@ export default function VipSignup() {
             onChange={handleChange}
             required
           />
+
           <input
             type="tel"
             name="phone"
@@ -97,6 +104,16 @@ export default function VipSignup() {
             value={form.phone}
             onChange={handleChange}
             required
+          />
+
+          <input
+            type="password"
+            name="password"
+            placeholder="Senha"
+            value={form.password}
+            onChange={handleChange}
+            required
+            minLength={6}
           />
 
           <button type="submit" disabled={status.type === "loading"}>
@@ -109,6 +126,11 @@ export default function VipSignup() {
             {status.message}
           </div>
         )}
+
+        <p className="vip-switch">
+          Já tem uma conta?{" "}
+          <span onClick={() => navigate("/signin")}>Entre</span>
+        </p>
       </main>
     </div>
   );

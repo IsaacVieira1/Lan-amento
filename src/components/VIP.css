@@ -1,0 +1,1134 @@
+
+.vip-container {
+  background: #000;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+
+.vip-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  padding: 0 40px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 999;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.premium-word {
+  display: block;        
+  color: #ffd60a;       
+  position: relative;           
+  line-height: 1;    
+ 
+}
+
+.vip-container {
+  padding-top: 80px;
+}
+
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.vip-nav {
+  display: flex;
+  gap: 25px;
+  font-size: 1.4rem;
+}
+
+.vip-nav svg {
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.vip-nav svg:hover {
+  opacity: 0.5;
+}
+
+/* BANNER */
+.vip-banner {
+  position: relative;
+  width: 100%;
+  height: 120vh;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 60px;
+}
+
+/* vídeo como fundo */
+.vip-banner video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.9;
+}
+
+/* conteúdo do banner */
+.banner-content {
+  position: relative;
+  z-index: 2;
+}
+
+.banner-content h1 {
+  font-size: 2.2rem;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  margin: 0;
+}
+
+.banner-content p {
+  font-size: 1rem;
+  font-weight: 300;
+  opacity: 0.85;
+  margin-top: 10px;
+}
+
+.banner-btn {
+  margin-top: 20px;
+  background: #fff;
+  color: #000;
+  padding: 10px 88px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.banner-btn:hover {
+  background: #e5e5e5;
+}
+
+/* Seções */
+.vip-section {
+  margin-top: 60px;
+  padding: 0 30px;
+}
+
+.vip-section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* CARROSSEL */
+.carousel {
+  display: flex;
+  gap: 30px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+}
+
+.carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.carousel {
+  display: flex;
+  gap: 30px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+  scrollbar-width: none; /* Firefox */
+}
+
+.carousel::-webkit-scrollbar {
+  display: none; 
+}
+
+.carousel-item {
+  min-width: 340px; 
+  background: #111;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 0 22px rgba(0,0,0,0.45);
+  transition: transform 0.25s ease;
+}
+
+.carousel-item:hover {
+  transform: scale(1.04);
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.4); 
+  border: none;
+  color: #ffe667;
+  font-size: 1.5rem;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3); 
+  transition: all 0.3s ease;
+}
+
+.carousel-arrow.left {
+  left: 10px;
+}
+
+.carousel-arrow.right {
+  right: 10px;
+}
+
+.carousel-arrow:hover {
+  background: rgba(10, 10, 10, 0.7);
+  transform: translateY(-50%) scale(1.1); /* leve zoom no hover */
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-item {
+  min-width: 340px;
+  background: #111;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 0 22px rgba(0,0,0,0.45);
+  transition: transform 0.25s ease;
+}
+
+.carousel-item:hover {
+  transform: scale(1.04);
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+
+.item-info {
+  padding: 18px;
+}
+
+.item-info h3 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.item-info p {
+  font-size: 0.95rem;
+  opacity: 0.7;
+  margin: 8px 0 14px;
+}
+
+.watch-btn,
+.ia-btn {
+  display: inline-flex;       
+  align-items: center;    
+  gap: 8px;  
+  padding: 8px 22px;
+  font-size: 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  border: none;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+
+
+.watch-btn {
+  background: #fff;
+  color: #000;
+}
+
+.watch-btn:hover {
+  opacity: 0.85;
+}
+
+.ia-btn {
+  background: #0a84ff;
+  color: white;
+}
+
+.ia-btn:hover {
+  opacity: 0.85;
+}
+
+.two-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* BANNER APPLE TV PARA PDFs */
+.pdf-apple-banner {
+  width: 95%;
+  background: #0c0c0c;
+  border-radius: 30px;
+  padding: 40px;
+  margin: 40px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* lado esquerdo */
+.pdf-left {
+  max-width: 420px;
+  z-index: 2;
+}
+
+.pdf-logo {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.pdf-left h2 {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+
+/* botão principal */
+.pdf-btn-main {
+  background: #fff;
+  color: #000;
+  padding: 12px 42px;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 400;
+  transition: opacity 0.3s;
+}
+
+.pdf-btn-main:hover {
+  opacity: 0.8;
+}
+
+.pdf-small-text {
+  font-size: 0.9rem;
+  opacity: 0.75;
+  margin-top: 12px;
+}
+
+
+/* ======================= */
+/* BLOBS COLORIDOS ANIMADOS – RÁPIDOS */
+.pdf-apple-banner::before,
+.pdf-apple-banner::after,
+.pdf-apple-banner .blob-extra {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.6;
+  z-index: 1;
+  animation: blobMove 6s ease-in-out infinite alternate; /* animação mais rápida */
+}
+
+/* Blobs principais */
+.pdf-apple-banner::before {
+  width: 300px;
+  height: 300px;
+  background: #ff375f; /* vermelho/pink Apple */
+  top: -60px;
+  left: -60px;
+  animation-duration: 7s; /* velocidade individual */
+}
+
+.pdf-apple-banner::after {
+  width: 400px;
+  height: 400px;
+  background: #0a84ff; /* azul Apple */
+  bottom: -100px;
+  right: -80px;
+  animation-duration: 8s; /* velocidade diferente para efeito natural */
+}
+
+.pdf-apple-banner .blob-extra {
+  width: 250px;
+  height: 250px;
+  background: #32d74b; /* verde Apple */
+  top: 50%;
+  left: 60%;
+  transform: translate(-50%, -50%);
+  filter: blur(100px);
+  opacity: 0.5;
+  animation-duration: 6.5s;
+}
+
+/* ANIMAÇÃO */
+@keyframes blobMove {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(20px, -10px) scale(1.05);
+  }
+  50% {
+    transform: translate(-15px, 15px) scale(0.95);
+  }
+  75% {
+    transform: translate(10px, -20px) scale(1.02);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+
+
+/* lado direito – imagens estilo Apple TV */
+.pdf-right {
+  display: flex;
+  gap: 20px;
+  overflow: hidden;
+  z-index: 2; /* acima dos blobs */
+}
+
+.pdf-cover {
+  width: 150px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 18px;
+  transform: rotate(3deg);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.pdf-cover:hover {
+  transform: scale(1.05) rotate(0deg);
+}
+
+.apple-devices-section {
+    background-color: #fff;
+    text-align: center;
+    padding: 200px 20px;
+    color: #000000;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+}
+
+.ads-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.ads-link {
+    font-size: 1.2rem;
+    color: #0a84ff;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-block;
+    margin-bottom: 40px;
+    transition: opacity 0.2s;
+}
+
+.ads-link:hover {
+    opacity: 0.7;
+}
+
+.ads-icons-row {
+    display: flex;
+    justify-content: center;
+    gap: 70px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.ads-icon-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+    opacity: 0.95;
+    margin-top: 10px;
+}
+
+.ads-icon-box svg {
+    width: 3.2rem;      
+    height: 3.2rem;
+    stroke: #000;        
+    fill: none;         
+    stroke-width: 1.5;   
+    transition: transform 0.25s ease, stroke 0.25s ease, opacity 0.25s ease;
+}
+
+.ads-icon-box:hover svg {
+    transform: scale(1.12);
+    stroke: #0a84ff;     
+    opacity: 0.9;
+    cursor: pointer;
+}
+
+
+.ads-icon-box span {
+    color: #1c1c1e;  
+    font-size: 1rem;
+    letter-spacing: -0.3px;
+    margin-top: 4px;
+}
+
+.ads-link-top {
+    font-size: 1.2rem;
+    color: #0a84ff;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    transition: transform 0.2s, opacity 0.2s;
+    cursor: pointer;
+}
+
+.ads-link-top:hover {
+    transform: translateX(4px);
+    opacity: 0.8;
+}
+
+.arrow-icon {
+    font-size: 1.2rem;
+    transition: transform 0.2s;
+}
+
+.ads-link-top:hover .arrow-icon {
+    transform: translateX(4px);
+}
+
+
+.extra-wrapper {
+    width: 100%;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+}
+
+/* ======================= */
+/* BANNER GIGANTE APPLE TV */
+/* ======================= */
+
+.extra-banner {
+    position: relative;
+    height: 85vh;
+    width: 100%;
+    border-radius: 30px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 80px;
+}
+
+.extra-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.75);
+    z-index: 0;
+}
+
+.extra-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+}
+
+.extra-badge {
+    background: rgba(255,255,255,0.15);
+    padding: 6px 18px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+}
+
+.extra-title {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.extra-sub {
+    font-size: 1.2rem;
+    opacity: 0.85;
+    margin-top: 10px;
+}
+
+.extra-btn {
+    margin-top: 25px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    color: #000;
+    padding: 14px 34px;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: opacity .2s;
+}
+
+.extra-btn:hover {
+    opacity: 0.85;
+}
+
+/* ======================= */
+/* CARDS EM GRID — APPLE TV */
+/* ======================= */
+
+.extra-cards-section {
+    padding: 50px 60px;
+}
+
+.extra-cards-title {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.extra-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+}
+
+.extra-card {
+    background: #111;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease;
+    cursor: pointer;
+}
+
+.extra-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+.extra-card-img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.extra-card-title {
+    padding: 16px;
+    font-size: 1.1rem;
+}
+
+.extra-card-info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.extra-card-btn {
+    display: inline-flex;
+    align-items: center;      
+    text-align: center;      
+    gap: 8px;
+    background: #fff;
+    color: #000;
+    padding: 10px 26px;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: opacity .2s ease, transform .2s ease;
+}
+
+.extra-card-btn:hover {
+    opacity: 0.85;
+    transform: scale(1.04);
+}
+
+
+
+/* =============================================== */
+/* =========== RESPONSIVIDADE COMPLETA =========== */
+/* =============================================== */
+
+/* ----------- 1200px (Notebooks pequenos) ----------- */
+@media (max-width: 1200px) {
+
+  .vip-banner {
+    height: 90vh;
+    padding: 40px;
+  }
+
+  .carousel-item {
+    min-width: 300px;
+  }
+
+  .pdf-apple-banner {
+    padding: 30px;
+    gap: 25px;
+  }
+
+  .extra-title {
+    font-size: 2rem;
+  }
+
+}
+
+/* ----------- 1024px (Tablets horizontais) ----------- */
+@media (max-width: 1024px) {
+
+  .vip-header {
+    padding: 0 20px;
+  }
+
+  .vip-banner {
+    height: 80vh;
+    padding: 30px;
+  }
+
+  .banner-content h1 {
+    font-size: 1.8rem;
+  }
+
+  .carousel-item {
+    min-width: 260px;
+  }
+
+  .pdf-apple-banner {
+    flex-direction: column;
+    text-align: center;
+    width: 90%;
+  }
+
+  .pdf-right {
+    justify-content: center;
+  }
+
+  .extra-banner .extra-title {
+    font-size: 1.9rem;
+    text-align: center;
+  }
+
+  .extra-content {
+    text-align: center;
+  }
+
+  .extra-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .apple-devices-section {
+    padding: 120px 20px;
+  }
+
+  .ads-icons-row {
+    gap: 40px;
+  }
+}
+
+/* ----------- 768px (TABLET) ----------- */
+@media (max-width: 768px) {
+
+  .vip-nav {
+    gap: 15px;
+    font-size: 1.2rem;
+  }
+
+  .vip-banner {
+    height: 70vh;
+    padding: 20px;
+  }
+
+  .banner-content h1 {
+    font-size: 1.6rem;
+  }
+
+  .banner-btn {
+    padding: 10px 50px;
+  }
+
+  .vip-section {
+    padding: 0 20px;
+  }
+
+  .carousel-item {
+    min-width: 220px;
+  }
+
+  .pdf-apple-banner {
+    padding: 25px;
+    width: 92%;
+  }
+
+  .pdf-left {
+    max-width: 100%;
+  }
+
+  .pdf-cover {
+    width: 120px;
+    height: 180px;
+  }
+
+  .extra-banner .extra-title {
+    font-size: 1.8rem;
+  }
+
+  .extra-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ads-title {
+    font-size: 2.2rem;
+  }
+
+  .ads-icons-row {
+    gap: 25px;
+  }
+}
+
+/* ----------- 600px (Celulares grandes) ----------- */
+@media (max-width: 600px) {
+
+  .vip-header {
+    height: 60px;
+    padding: 0 15px;
+  }
+
+  .logo {
+    font-size: 1.2rem;
+  }
+
+  .vip-banner {
+    height: 60vh;
+    padding: 18px;
+  }
+
+  .banner-content h1 {
+    font-size: 1.4rem;
+  }
+
+  .banner-content p {
+    font-size: 0.85rem;
+  }
+
+  .banner-btn {
+    padding: 8px 40px;
+    font-size: 0.9rem;
+  }
+
+  .carousel-item {
+    min-width: 180px;
+  }
+
+  .carousel-arrow {
+    display: none; /* MOBILE USA APENAS O SCROLL */
+  }
+
+  .pdf-apple-banner {
+    padding: 20px;
+    width: 94%;
+  }
+
+  .pdf-logo {
+    font-size: 1.4rem;
+  }
+
+  .pdf-left h2 {
+    font-size: 1.1rem;
+  }
+
+  .pdf-btn-main {
+    padding: 10px 28px;
+    font-size: 1rem;
+  }
+
+  .pdf-right {
+    gap: 12px;
+  }
+
+  .pdf-cover {
+    width: 95px;
+    height: 145px;
+  }
+
+  .extra-banner .extra-title {
+    font-size: 1.5rem;
+  }
+
+  .extra-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .extra-card {
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  .apple-devices-section {
+    padding: 80px 20px;
+  }
+
+  .ads-title {
+    font-size: 2rem;
+  }
+
+  .ads-icon-box svg {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .ads-icon-box span {
+    font-size: 0.9rem;
+  }
+
+}
+
+/* ----------- 480px (CELULAR PEQUENO) ----------- */
+@media (max-width: 480px) {
+
+  .vip-banner {
+    height: 50vh;
+    padding: 14px;
+  }
+
+  .banner-content h1 {
+    font-size: 1.2rem;
+  }
+
+  .carousel-item {
+    min-width: 160px;
+  }
+
+  .pdf-logo {
+    font-size: 1.2rem;
+  }
+
+  .pdf-cover {
+    width: 80px;
+    height: 120px;
+  }
+
+  .extra-title {
+    font-size: 1.2rem;
+  }
+
+  .extra-btn {
+    font-size: 0.9rem;
+    padding: 10px 20px;
+  }
+
+  .ads-title {
+    font-size: 1.7rem;
+  }
+
+}
+/* =========================================
+   FIX RÁPIDO E FORTE — BOTOES IA + CARDS
+   Colar AO FINAL do VIP.css
+   ========================================= */
+
+/* ---------------------------
+   1) BOTÕES IA — forçar tamanho normal
+   --------------------------- */
+@media (max-width: 768px) {
+  /* Mantém os dois botões lado a lado e evita full-width */
+  .vip-container .two-buttons {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+  }
+
+  /* Força largura natural, limita máximo e remove flex-grow */
+  .vip-container .two-buttons button,
+  .vip-container .watch-btn,
+  .vip-container .ia-btn {
+    width: auto !important;
+    max-width: 190px !important;      /* limite para não crescer demais */
+    padding: 8px 14px !important;
+    font-size: 0.95rem !important;
+    height: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;        /* impede que o botão cresça para preencher */
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+    border-radius: 10px !important;
+  }
+
+  /* Se houver regra global transformando botões em display:block, sobrescreve */
+  .vip-container .two-buttons button {
+    display: inline-flex !important;
+  }
+
+  /* Ícones dentro do botão */
+  .vip-container .ia-btn .ia-icon,
+  .vip-container .two-buttons button svg {
+    width: 16px !important;
+    height: 16px !important;
+    margin-right: 8px !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+/* Ajuste ainda menor para telas muito pequenas */
+@media (max-width: 480px) {
+  .vip-container .two-buttons button,
+  .vip-container .watch-btn,
+  .vip-container .ia-btn {
+    max-width: 160px !important;
+    padding: 7px 32px !important;
+    font-size: 0.9rem !important;
+    border-radius: 30px !important;
+  }
+}
+
+/* ---------------------------
+   2) CARDS DO CARROSSEL — garantir largura adequada
+   --------------------------- */
+
+/* Forçar comportamento de flex/width nos itens do carrossel (Aulas Recentes / IA) */
+@media (max-width: 1024px) {
+  .vip-container .carousel {
+    align-items: flex-start; /* evita que conteúdo force encolhimento */
+  }
+
+  .vip-container .carousel-item {
+    flex: 0 0 calc(45% - 18px) !important; /* 2 por linha em tablets largos */
+    min-width: calc(45% - 18px) !important;
+    max-width: calc(45% - 18px) !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* Tablet -> 2 por linha / celular grande -> 2 por linha preferível */
+@media (max-width: 768px) {
+  .vip-container .carousel-item {
+    flex: 0 0 calc(48% - 12px) !important; /* duas colunas "estáveis" */
+    min-width: calc(48% - 12px) !important;
+    max-width: calc(48% - 12px) !important;
+  }
+
+  .vip-container .carousel-item img {
+    height: 140px !important; /* mantém proporção visual agradável */
+    object-fit: cover !important;
+  }
+
+  /* Se a barra de rolagem horizontal estiver ativa, permite overflow visível */
+  .vip-container .carousel {
+    gap: 12px !important;
+    padding-bottom: 6px !important;
+  }
+}
+
+/* Celular pequeno -> 1 por linha (100% largura do container) */
+@media (max-width: 480px) {
+  .vip-container .carousel-item {
+    flex: 0 0 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .vip-container .carousel-item img {
+    height: 160px !important;
+  }
+
+  .vip-container .item-info {
+    padding: 12px !important;
+  }
+}
+
+/* ---------------------------
+   3) GARANTIR QUE NENHUMA REGRAS ANTIGAS QUEBRAM ISSO
+   --------------------------- */
+/* Remove regras globais width:100% aplicadas inadvertidamente */
+.vip-container .carousel-item,
+.vip-container .watch-btn,
+.vip-container .ia-btn,
+.vip-container .two-buttons button {
+  width: auto !important;
+  max-width: none !important;
+}
+
+/* =========================================
+   SCROLL HORIZONTAL PARA OS CARDS NO MOBILE
+   ========================================= */
+@media (max-width: 768px) {
+  .videos-row,
+  .aulas-recentes-row,
+  .ia-videos-row,
+  .cards-container {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 14px;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    white-space: nowrap;
+    padding-bottom: 10px;
+
+    /* remove quebra de linha */
+    flex-wrap: nowrap !important;
+  }
+
+  /* estiliza os cards dentro do scroll */
+  .video-card,
+  .aula-card,
+  .ia-card,
+  .recent-card {
+    flex: 0 0 70% !important;     /* tamanho ideal para mobile */
+    max-width: 70% !important;
+    min-width: 220px !important;  /* impede de ficar pequeno */
+  }
+
+  /* Scroll suave */
+  .videos-row::-webkit-scrollbar,
+  .aulas-recentes-row::-webkit-scrollbar,
+  .ia-videos-row::-webkit-scrollbar,
+  .cards-container::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .videos-row::-webkit-scrollbar-thumb,
+  .aulas-recentes-row::-webkit-scrollbar-thumb,
+  .ia-videos-row::-webkit-scrollbar-thumb,
+  .cards-container::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 10px;
+  }
+}
